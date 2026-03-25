@@ -68,14 +68,7 @@ export default function Home() {
               <p className="text-lg text-muted-foreground leading-relaxed max-w-lg">
                 Exploring how robotics can be deployed in hard-to-access areas using reinforcement learning algorithms to optimize AI-driven navigation and expand real-world applications.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                <button className="px-8 py-3 bg-accent text-accent-foreground rounded-lg font-semibold hover:bg-accent/90 transition">
-                  Explore Project
-                </button>
-                <button className="px-8 py-3 border border-accent text-accent rounded-lg font-semibold hover:bg-accent/10 transition">
-                  View Demo
-                </button>
-              </div>
+
             </div>
 
             {/* Right Image */}
@@ -103,9 +96,6 @@ export default function Home() {
             <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-4">
               Simulation in Action
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Watch the robotic arm navigate complex environments with intelligent path planning
-            </p>
           </div>
 
           <div className="relative w-full rounded-2xl overflow-hidden border border-border/50 shadow-2xl aspect-video bg-black">
@@ -309,7 +299,7 @@ export default function Home() {
             </div>
             
             <div className="text-center p-8 rounded-xl border border-accent/30 bg-gradient-to-br from-accent/10 to-transparent">
-              <div className="text-5xl font-bold text-accent mb-2">±0.5°</div>
+              <div className="text-5xl font-bold text-accent mb-2">��0.5°</div>
               <p className="text-muted-foreground">Joint Accuracy</p>
               <p className="text-sm text-muted-foreground mt-2">Precision servo control</p>
             </div>
@@ -323,40 +313,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-24 bg-gradient-to-r from-accent/20 via-transparent to-accent/10 border-t border-accent/20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-6">
-            Ready to explore advanced robotics?
-          </h2>
-          <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Discover how AI and robotics are revolutionizing automation and IoT deployment
-          </p>
-          <button className="px-10 py-4 bg-accent text-accent-foreground rounded-lg font-semibold hover:bg-accent/90 transition text-lg">
-            Get Started
-          </button>
-        </div>
-      </section>
+
 
       {/* Footer */}
       <footer className="py-8 border-t border-border/50">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row items-center justify-between">
-            <p className="text-muted-foreground text-sm">
-              © 2025 Advanced Robotics Project. All rights reserved.
-            </p>
-            <div className="flex gap-6 mt-4 sm:mt-0">
-              <a href="#" className="text-muted-foreground hover:text-accent transition text-sm">
-                GitHub
-              </a>
-              <a href="#" className="text-muted-foreground hover:text-accent transition text-sm">
-                Documentation
-              </a>
-              <a href="#" className="text-muted-foreground hover:text-accent transition text-sm">
-                Contact
-              </a>
-            </div>
-          </div>
+          <p className="text-muted-foreground text-sm text-center">
+            © 2025 Advanced Robotics Project. All rights reserved.
+          </p>
         </div>
       </footer>
     </div>
