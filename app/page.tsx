@@ -259,8 +259,8 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div className="rounded-xl overflow-hidden border border-border/50 shadow-xl h-96">
               <img
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-NWFDyTnGDe9xnf6D5Y15uhm9XEIsLg.png"
-                alt="Robotic arm CAD design"
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-5GwhD7iRA9ZNwyCoUb3crsCgI8CeVh.png"
+                alt="Robotic arm hardware setup"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -283,6 +283,41 @@ export default function Home() {
                   Designed for deployment in hard-to-access areas with autonomous navigation and adaptive learning capabilities.
                 </p>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Metrics Section */}
+      <section className="py-24 bg-card/50 border-y border-border/50">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-16 text-center">
+            Performance Metrics
+          </h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="text-center p-8 rounded-xl border border-accent/30 bg-gradient-to-br from-accent/10 to-transparent">
+              <div className="text-5xl font-bold text-accent mb-2">6</div>
+              <p className="text-muted-foreground">Degrees of Freedom</p>
+              <p className="text-sm text-muted-foreground mt-2">Full spatial manipulation capability</p>
+            </div>
+            
+            <div className="text-center p-8 rounded-xl border border-accent/30 bg-gradient-to-br from-accent/10 to-transparent">
+              <div className="text-5xl font-bold text-accent mb-2">500ms</div>
+              <p className="text-muted-foreground">Path Planning Speed</p>
+              <p className="text-sm text-muted-foreground mt-2">Real-time obstacle avoidance</p>
+            </div>
+            
+            <div className="text-center p-8 rounded-xl border border-accent/30 bg-gradient-to-br from-accent/10 to-transparent">
+              <div className="text-5xl font-bold text-accent mb-2">±0.5°</div>
+              <p className="text-muted-foreground">Joint Accuracy</p>
+              <p className="text-sm text-muted-foreground mt-2">Precision servo control</p>
+            </div>
+            
+            <div className="text-center p-8 rounded-xl border border-accent/30 bg-gradient-to-br from-accent/10 to-transparent">
+              <div className="text-5xl font-bold text-accent mb-2">50Hz</div>
+              <p className="text-muted-foreground">Control Frequency</p>
+              <p className="text-sm text-muted-foreground mt-2">Real-time feedback loop</p>
             </div>
           </div>
         </div>
