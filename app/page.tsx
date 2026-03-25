@@ -82,8 +82,8 @@ export default function Home() {
             <div className="relative h-96 sm:h-[500px] rounded-2xl overflow-hidden border border-border/50 shadow-2xl">
               <div className="absolute inset-0 bg-gradient-to-br from-accent/20 via-transparent to-transparent z-10" />
               <img
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_1665-qHozkz0SFdYnMAbzRdXPTL0Ig54b2j.jpg"
-                alt="Robotic arm assembly"
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-NWFDyTnGDe9xnf6D5Y15uhm9XEIsLg.png"
+                alt="Robotic arm CAD model"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -259,8 +259,8 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div className="rounded-xl overflow-hidden border border-border/50 shadow-xl h-96">
               <img
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_1665-qHozkz0SFdYnMAbzRdXPTL0Ig54b2j.jpg"
-                alt="Robotic arm hardware"
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-NWFDyTnGDe9xnf6D5Y15uhm9XEIsLg.png"
+                alt="Robotic arm CAD design"
                 className="w-full h-full object-cover"
               />
             </div>
