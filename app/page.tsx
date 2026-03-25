@@ -66,7 +66,7 @@ export default function Home() {
                 </h1>
               </div>
               <p className="text-lg text-muted-foreground leading-relaxed max-w-lg">
-                Exploring how robotics can be deployed in hard-to-access areas using reinforcement learning algorithms to optimize AI-driven navigation and expand real-world applications.
+                A comprehensive robotics system designed for deploying IoT devices in challenging environments. Built with real-time path planning, inverse kinematics control, and advanced Gazebo simulation for optimized autonomous navigation.
               </p>
 
             </div>
@@ -134,37 +134,37 @@ export default function Home() {
                 icon: '🤖',
                 title: 'MoveIt Framework',
                 description:
-                  'Professional path planning and manipulation capabilities for complex robotic tasks',
+                  'Collision-free path planning using set_pose_target() and RRT-based planners with automatic re-planning on environmental changes',
               },
               {
                 icon: '🧠',
                 title: 'Reinforcement Learning',
                 description:
-                  'RL algorithms optimized for real-world interactions and autonomous decision-making',
+                  'RL algorithms optimized for real-world IoT deployment and autonomous navigation in hard-to-access areas',
               },
               {
                 icon: '🎯',
-                title: 'Inverse Kinematics',
+                title: 'Inverse Kinematics & Control',
                 description:
-                  '6-DOF joint control with real-time feedback and dynamic path adjustment',
+                  '6-joint trajectory solver with follow_joint_trajectory controller and real-time state feedback adjustment',
               },
               {
                 icon: '🌐',
                 title: 'ROS Integration',
                 description:
-                  'Complete middleware integration for joint trajectory control and monitoring',
+                  'Complete ROS middleware stack for joint state monitoring, trajectory execution, and dynamic control loops',
               },
               {
                 icon: '🔬',
                 title: 'Gazebo Simulation',
                 description:
-                  'Realistic physics-based simulation with custom STL environment modeling',
+                  'Factory-realistic physics simulation with custom STL environment models and collision detection validation',
               },
               {
                 icon: '📊',
                 title: 'RViz Visualization',
                 description:
-                  '3D visualization and debugging of robot movements and collision detection',
+                  '3D debugging and visualization of collision avoidance, joint angles, and trajectory planning in real-time',
               },
             ].map((feature, idx) => (
               <div
@@ -256,21 +256,21 @@ export default function Home() {
             </div>
             <div className="space-y-6">
               <div>
-                <h3 className="text-xl font-bold text-accent mb-2">6-DOF Robotic Arm</h3>
+                <h3 className="text-xl font-bold text-accent mb-2">Custom 6-DOF Robotic Arm</h3>
                 <p className="text-muted-foreground">
-                  Custom-designed and built with high-precision servo motors and mechanical components for accurate positioning and movement.
+                  Custom-engineered with high-precision servo motors and mechanical components. Achieves 0.5° joint accuracy through advanced control systems and real-time feedback mechanisms.
                 </p>
               </div>
               <div>
-                <h3 className="text-xl font-bold text-accent mb-2">Advanced Control Systems</h3>
+                <h3 className="text-xl font-bold text-accent mb-2">Real-Time ROS Control Stack</h3>
                 <p className="text-muted-foreground">
-                  Integrated with ROS for real-time joint feedback, trajectory planning, and dynamic obstacle avoidance.
+                  Full ROS integration with joint state feedback, follow_joint_trajectory control, and MoveIt inverse kinematics solver for smooth, collision-free trajectories.
                 </p>
               </div>
               <div>
-                <h3 className="text-xl font-bold text-accent mb-2">IoT Deployment Ready</h3>
+                <h3 className="text-xl font-bold text-accent mb-2">Hard-to-Access IoT Deployment</h3>
                 <p className="text-muted-foreground">
-                  Designed for deployment in hard-to-access areas with autonomous navigation and adaptive learning capabilities.
+                  Purpose-built for autonomous navigation in challenging environments. Combines reinforcement learning optimization with validated Gazebo simulation for reliable real-world deployment.
                 </p>
               </div>
             </div>
@@ -299,7 +299,7 @@ export default function Home() {
             </div>
             
             <div className="text-center p-8 rounded-xl border border-accent/30 bg-gradient-to-br from-accent/10 to-transparent">
-              <div className="text-5xl font-bold text-accent mb-2">��0.5°</div>
+              <div className="text-5xl font-bold text-accent mb-2">0.5°</div>
               <p className="text-muted-foreground">Joint Accuracy</p>
               <p className="text-sm text-muted-foreground mt-2">Precision servo control</p>
             </div>
