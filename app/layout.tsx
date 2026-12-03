@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Serif } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { VisitTracker } from '@/components/visit-tracker'
 import './globals.css'
 
 const plexSans = IBM_Plex_Sans({
@@ -54,6 +55,7 @@ export default function RootLayout({
       <body className="font-sans antialiased">
         {children}
         <Analytics />
+        <VisitTracker />
       </body>
     </html>
   )
