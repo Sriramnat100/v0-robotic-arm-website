@@ -1,0 +1,268 @@
+// All the words and numbers on the site live here.
+// Edit this file to update the page; app/page.tsx only handles layout.
+
+export const updated = 'December 2026'
+
+export const linkedin = 'https://www.linkedin.com/in/sriramnat/'
+
+export type Status = 'done' | 'in-progress' | 'next'
+
+// ---------- Phase ----------
+
+export const phase = {
+  name: 'Phase 1',
+  latest: 'Update 3: teaching it how to move objects',
+  latestHref: '/log#update-3',
+}
+
+// ---------- The updates (the log / newspaper) ----------
+
+export const updates: {
+  n: number
+  id: string
+  status: Status
+  dates: string
+  short: string
+  headline: string
+  dek: string
+  thumb: string | null
+}[] = [
+  {
+    n: 1,
+    id: 'update-1',
+    status: 'done',
+    dates: 'Early Nov – Nov 19',
+    short: 'Build',
+    thumb: '/media/follower-lab.jpg',
+    headline: 'Building the arm',
+    dek: 'Getting the kit, printing the parts, and putting together two arms: one I move, one that copies me.',
+  },
+  {
+    n: 2,
+    id: 'update-2',
+    status: 'done',
+    dates: 'Nov 18 – Nov 22',
+    short: 'Experiments',
+    thumb: '/media/showtime-sim-poster.jpg',
+    headline: 'Servo tests, a face tracker, and a dance',
+    dek: 'Messing around with the real hardware, one small Python file at a time.',
+  },
+  {
+    n: 3,
+    id: 'update-3',
+    status: 'in-progress',
+    dates: 'Nov 23 – now',
+    short: 'Van in a box',
+    thumb: '/media/demo-van-poster.jpg',
+    headline: 'Teaching it how to move objects',
+    dek: '50 demonstrations, an ACT policy trained overnight, and a game where I write the robot’s brain myself.',
+  },
+  {
+    n: 4,
+    id: 'update-4',
+    status: 'next',
+    dates: 'Coming soon',
+    short: 'Desk organizer',
+    thumb: null,
+    headline: 'A robot that organizes my desk',
+    dek: 'The next task once the van works.',
+  },
+]
+
+// ---------- Update 1: building the arm ----------
+
+export const buildLog = [
+  { date: 'Early Nov', text: 'Parts printing. Learned MuJoCo with the official SO-101 model in the meantime.' },
+  { date: 'Nov 16', text: 'Found both servo drivers and gave every servo its ID, 1 to 6 on each arm.' },
+  { date: 'Nov 18', text: 'Follower arm assembled and calibrated.' },
+  { date: 'Nov 19', text: 'Leader arm assembled and calibrated. First teleop: two arms, one moving the other.' },
+]
+
+export const specs = [
+  { k: 'Arms', v: 'SO-101 leader + follower, 3D printed' },
+  { k: 'Joints', v: 'shoulder pan, shoulder lift, elbow, wrist flex, wrist roll, gripper' },
+  { k: 'Servos', v: '12 Feetech serial-bus servos, one servo driver per arm' },
+  { k: 'Camera', v: 'iPhone via Continuity Camera, 1280×720 at 30 fps' },
+  { k: 'Software', v: 'LeRobot 0.6.1, MuJoCo, PyTorch' },
+  { k: 'Compute', v: 'MacBook Pro, Apple M5, 16 GB' },
+]
+
+// ---------- Update 2: servo tests and experiments ----------
+
+export const faceTracker = {
+  file: '05_face_tracker.py',
+  title: 'Face tracker',
+  body: 'The arm watches me through the laptop camera and turns to follow my face. Move left and it pans left. Duck down and it looks down. The first project where the robot reacts to what it sees.',
+}
+
+export const projects = [
+  {
+    file: '01_read_position.py',
+    title: 'Read the arm',
+    body: 'Torque off, move the arm by hand, and it prints all six joint angles every time I hold a pose still.',
+  },
+  {
+    file: '02_move_servo.py',
+    title: 'Wave',
+    body: 'Ask how many waves, then swing the base side to side while the wrist and gripper flap.',
+  },
+  {
+    file: '03_mini_teleop.py',
+    title: 'Mini teleop',
+    body: 'My own version of LeRobot’s teleoperation: read the leader, write the follower, in a loop.',
+  },
+  {
+    file: '06_muscle_memory.py',
+    title: 'Muscle memory',
+    body: 'Wiggle the leader for a few seconds, then the follower plays the move back on its own. The core idea behind recording a dataset.',
+  },
+]
+
+export const showtime = {
+  file: '07_showtime.py',
+  title: 'Showtime',
+  body: 'A 55-second personality routine. The arm wakes up, stretches, looks around, notices the camera, waves, dances, bows and goes back to sleep.',
+  ideas: [
+    'Keyframes: the show is a list of poses with times',
+    'Easing: every move starts and stops gently',
+    'Oscillators: sine waves for breathing, waving and dancing',
+    'Sim first: previewed in MuJoCo before the real arm moved',
+  ],
+}
+
+// ---------- Update 3: van in the box ----------
+
+export const vanLog = [
+  { date: 'Nov 23', text: 'Picked the task, set up an iPhone as the robot’s camera, recorded a 4-demo test.' },
+  { date: 'Nov 27', text: '50 demos recorded at 5 van spots. All 50 ended with the van in the box.' },
+  { date: 'Nov 28', text: 'Free Colab training died twice. Moved training to my Mac.' },
+  { date: 'Nov 29', text: '30,000 training steps done overnight. Desk check.' },
+  { date: 'Nov 28 – Dec 2', text: 'Wrote four robot brains by hand and graded them in simulation.' },
+]
+
+export const learningSteps = [
+  {
+    n: '1',
+    title: 'Record',
+    body: 'I drive the leader arm and LeRobot records the camera and all six joints, 30 times a second. 10 demos at each of 5 van spots so it can’t just memorize one location.',
+  },
+  {
+    n: '2',
+    title: 'Train',
+    body: 'ACT (Action Chunking with Transformers) looks at the camera frame and the joint angles and predicts the next 100 joint targets at once. 30,000 steps, batch size 8, on the Mac’s GPU.',
+  },
+  {
+    n: '3',
+    title: 'Check',
+    body: 'Before trusting it with the real arm, I scored its predictions against recorded demos, including one it never saw.',
+  },
+]
+
+// Desk check: average joint error in degrees over a 100-step prediction.
+// "Doing nothing" = predicting the arm stays where it is.
+export const deskCheck = [
+  {
+    group: 'Demos it trained on',
+    bars: [
+      { label: 'ACT policy', value: 3.5, display: '3–4°', primary: true },
+      { label: 'Doing nothing', value: 26, display: '26°', primary: false },
+    ],
+  },
+  {
+    group: 'A demo it never saw',
+    bars: [
+      { label: 'ACT policy', value: 14.1, display: '14.1°', primary: true },
+      { label: 'Doing nothing', value: 21, display: '21°', primary: false },
+    ],
+  },
+]
+
+export const brains = [
+  { level: '0', name: 'Statue', idea: 'Never moves.', vans: 0, quiz: 3.8, solo: 37.7 },
+  { level: '1', name: 'Parrot', idea: 'Replays one of my demos, step by step.', vans: 1, quiz: 19.9, solo: 19.3 },
+  {
+    level: '2',
+    name: 'Average Parrot',
+    idea: 'Averages every demo at each moment in time.',
+    vans: 0,
+    quiz: 14.3,
+    solo: 14.1,
+  },
+  {
+    level: '3',
+    name: 'Lookup',
+    idea: 'Finds the closest moment in my demos (joints + time) and does what I did next.',
+    vans: 1,
+    quiz: 4.4,
+    solo: 20.3,
+  },
+  {
+    level: '4',
+    name: 'Neural net',
+    idea: 'A small network I write and train myself.',
+    vans: null,
+    quiz: null,
+    solo: null,
+  },
+]
+
+export const brainLessons = [
+  {
+    title: 'The Statue has the best quiz score and zero vans.',
+    body: 'My arm barely moves between two frames, so “stay put” is almost always close to the next move. A low one-step error can hide a brain that does nothing.',
+  },
+  {
+    title: 'Lookup froze at the start line.',
+    body: 'Its resting pose matched the end of every recording, where I’d parked the arm, so it “copied” me sitting still. Adding time to the lookup fixed it.',
+  },
+]
+
+export const vanTodo = [
+  { title: 'Level 4: a neural-net brain', body: 'Stack all the demos, build a small network, train it, and send it to the grader.' },
+  { title: 'Real eyes', body: 'Find the van with the camera instead of reading its position from the simulator.' },
+  {
+    title: 'Real arm, real score',
+    body: 'Run the trained policy and my own brains on the follower arm and count real vans in the box.',
+  },
+]
+
+// ---------- Update 4: desk organizer ----------
+
+export const deskOrganizer = {
+  body: 'Once the arm can reliably put one van in one box, the next task is a desk organizer: picking up the stuff on my desk and putting it where it belongs.',
+}
+
+// ---------- Field notes (sidebars). `update` = which update they appear in. ----------
+
+export const fieldNotes = [
+  {
+    update: 1,
+    title: 'Calibration writes limits into the servos.',
+    body: 'My first try skipped moving the base joint, and the servo itself stored a useless range for it. Now I check every joint’s range after calibrating.',
+  },
+  {
+    update: 2,
+    title: 'Holding the arm while torque is on overloads a servo.',
+    body: 'The wrist threw overload errors twice. A hands-off load test showed the servo was fine. I was the problem.',
+  },
+  {
+    update: 3,
+    title: 'The iPhone camera only works at 1280×720.',
+    body: 'Asking for 640×480 delivers 640×360 frames and fails. The camera index also swaps whenever the phone reconnects.',
+  },
+  {
+    update: 3,
+    title: 'Recording froze after every demo.',
+    body: 'Saving video between demos stalled for seconds and looked like a crash. Streaming encoding fixed it.',
+  },
+  {
+    update: 3,
+    title: 'Free Colab dies when your laptop does.',
+    body: 'Lost a run at step 6,692 with nothing saved. Now I save a checkpoint every 2,000 steps and train locally.',
+  },
+  {
+    update: 3,
+    title: 'A policy trained on a GPU looks for that GPU.',
+    body: 'Running it on the Mac falls back to “cuda” from training unless you pass the device yourself.',
+  },
+]

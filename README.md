@@ -1,33 +1,26 @@
-# v0-robotic-arm-website
+# SO-101 build log
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [v0](https://v0.app).
+The website for my SO-101 robot arm project: building a leader + follower arm pair,
+recording 50 demonstrations of putting a toy van in a box, training an ACT policy with
+LeRobot, and writing robot brains by hand that get graded in a MuJoCo simulation.
 
-## Built with v0
+## Editing
 
-This repository is linked to a [v0](https://v0.app) project. You can continue developing by visiting the link below -- start new chats to make changes, and v0 will push commits directly to this repo. Every merge to `main` will automatically deploy.
+- **Words and numbers:** `app/content.ts`. Both pages read from here. Each update's `status`
+  (`done`, `in-progress`, `next`) drives the stamps on the site.
+- **Front page** (short list of updates, newest first): `app/page.tsx`.
+- **The log** (every update as an article, newest first): `app/log/page.tsx`.
+- **Shared banner, header, footer, stamps:** `components/site.tsx`.
+- **Colors and fonts:** `app/globals.css` and `app/layout.tsx`.
+- **Videos and photos:** `public/media/`. Keep clips short, muted, H.264 `.mp4`, a few MB at most.
 
-[Continue working on v0 →](https://v0.app/chat/projects/prj_Lb29yTadddQSGJgnafiGZ49uBBeQ)
-
-## Getting Started
-
-First, run the development server:
+## Run it locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-## Learn More
-
-To learn more, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [v0 Documentation](https://v0.app/docs) - learn about v0 and how to use it.
+Pushing to `main` deploys the site on Vercel.
