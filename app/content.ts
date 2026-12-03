@@ -138,6 +138,7 @@ export const vanLog = [
   { date: 'Nov 28', text: 'Free Colab training died twice. Moved training to my Mac.' },
   { date: 'Nov 29', text: '30,000 training steps done overnight. Desk check.' },
   { date: 'Nov 28 – Dec 2', text: 'Wrote four robot brains by hand and graded them in simulation.' },
+  { date: 'Dec 3', text: 'Built and trained my own neural-net brain. Best quiz score yet, still no vans.' },
 ]
 
 export const learningSteps = [
@@ -199,10 +200,10 @@ export const brains = [
   {
     level: '4',
     name: 'Neural net',
-    idea: 'A small network I write and train myself.',
-    vans: null,
-    quiz: null,
-    solo: null,
+    idea: 'A small network I wrote and trained myself: joint angles + time in, next move out.',
+    vans: 0,
+    quiz: 2.4,
+    solo: 24.6,
   },
 ]
 
@@ -215,14 +216,25 @@ export const brainLessons = [
     title: 'Lookup froze at the start line.',
     body: 'Its resting pose matched the end of every recording, where I’d parked the arm, so it “copied” me sitting still. Adding time to the lookup fixed it.',
   },
+  {
+    title: 'The neural net aced the quiz and drove in circles.',
+    body: 'Best quiz score yet, but driving alone, its small mistakes snowballed into poses I never showed it, and the arm got stuck swinging in a loop. Giving it the time as an extra input stopped the loop.',
+  },
+  {
+    title: 'A bigger network drove worse.',
+    body: 'More weights, more layers and longer training all improved the quiz and hurt the solo run. Training on slightly jiggled arm positions was the one tweak that helped: solo miss from about 40° down to 25°.',
+  },
 ]
 
 export const vanTodo = [
-  { title: 'Level 4: a neural-net brain', body: 'Stack all the demos, build a small network, train it, and send it to the grader.' },
   { title: 'Real eyes', body: 'Find the van with the camera instead of reading its position from the simulator.' },
   {
     title: 'Real arm, real score',
     body: 'Run the trained policy and my own brains on the follower arm and count real vans in the box.',
+  },
+  {
+    title: 'Bonus: brains that know where the van is',
+    body: 'My brains know when to grab, but not where. Next they get told where the van is.',
   },
 ]
 
