@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PhaseBanner, SiteFooter, SiteHeader, VanSlots, eyebrow } from '@/components/site'
 import { brainCode } from '../brain-code'
-import { brainNotes, brainNotesIntro, brains } from '../content'
+import { brainNotes, brainNotesIntro, brains, updated } from '../content'
 
 export const metadata: Metadata = {
   title: 'Robot brain notes · SO-101',
@@ -90,7 +90,10 @@ export default function BrainsPage() {
 
       <main className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="pt-10 pb-8 sm:pt-14">
-          <p className="font-mono text-xs tracking-[0.16em] text-accent-ink uppercase">Update 3 · Robot brains</p>
+          <p className="font-mono text-xs tracking-[0.16em] uppercase">
+            <span className="text-accent-ink">Update 3 · Robot brains</span>
+            <span className="text-muted-foreground whitespace-nowrap"> · updated {updated}</span>
+          </p>
           <h1 className="mt-2 font-serif text-5xl leading-none font-semibold tracking-tight sm:text-6xl">
             Robot brain notes
           </h1>
@@ -128,7 +131,13 @@ export default function BrainsPage() {
             className="scroll-mt-20 space-y-5 border-t border-border py-10"
           >
             <header>
-              <p className="font-mono text-xs font-medium tracking-[0.16em] text-accent-ink uppercase">{n.label}</p>
+              <p className="flex flex-wrap items-center gap-x-3 font-mono text-xs tracking-[0.16em] uppercase">
+                <span className="font-medium text-accent-ink">{n.label}</span>
+                <span className="text-muted-foreground" aria-hidden>
+                  ·
+                </span>
+                <span className="text-muted-foreground">Graded {n.date}</span>
+              </p>
               <h2
                 id={`${n.id}-title`}
                 className="mt-2 font-serif text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl"

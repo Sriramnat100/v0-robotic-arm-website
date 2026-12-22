@@ -1,7 +1,7 @@
 // All the words and numbers on the site live here.
 // Edit this file to update the page; app/page.tsx only handles layout.
 
-export const updated = 'December 2026'
+export const updated = 'Dec 21, 2026'
 
 export const linkedin = 'https://www.linkedin.com/in/sriramnat/'
 
@@ -242,6 +242,7 @@ export const brainNotesIntro = 'Here, I’m building up different ways to get th
 
 export const brainNotes: {
   id: string
+  date: string // when it was graded (judge_results/scoreboard.json)
   short: string
   label: string
   title: string
@@ -253,6 +254,7 @@ export const brainNotes: {
 }[] = [
   {
     id: 'level-0',
+    date: 'Nov 28',
     short: 'Statue',
     label: 'Level 0',
     title: 'The Statue',
@@ -262,6 +264,7 @@ export const brainNotes: {
   },
   {
     id: 'level-1',
+    date: 'Dec 2',
     short: 'Parrot',
     label: 'Level 1',
     title: 'The Parrot',
@@ -273,6 +276,7 @@ export const brainNotes: {
   },
   {
     id: 'level-2',
+    date: 'Dec 2',
     short: 'Average Parrot',
     label: 'Level 2',
     title: 'Average Parrot',
@@ -284,6 +288,7 @@ export const brainNotes: {
   },
   {
     id: 'level-3',
+    date: 'Dec 2',
     short: 'Closest State',
     label: 'Level 3',
     title: 'Closest State',
@@ -296,6 +301,7 @@ export const brainNotes: {
   },
   {
     id: 'level-4',
+    date: 'Dec 3',
     short: 'First neural network',
     label: 'Level 4',
     title: 'The first neural network',
@@ -307,6 +313,7 @@ export const brainNotes: {
   },
   {
     id: 'bonus-2',
+    date: 'Dec 20',
     short: 'Van position',
     label: 'Bonus 2',
     title: 'The neural network + the van’s (x, y) position',
@@ -318,6 +325,7 @@ export const brainNotes: {
   },
   {
     id: 'bonus-3',
+    date: 'Dec 21',
     short: 'Gripper positions',
     label: 'Bonus 3',
     title: 'The neural network + the gripper’s open and closed positions',
@@ -334,6 +342,7 @@ export const brainNotes: {
   },
   {
     id: 'bonus-3-5',
+    date: 'Dec 21',
     short: 'Gripper weights',
     label: 'Bonus 3.5',
     title: 'The weights on the gripper',
