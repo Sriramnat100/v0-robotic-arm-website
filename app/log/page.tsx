@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { LoopVideo } from '@/components/loop-video'
-import { PhaseBanner, SiteFooter, SiteHeader, Stamp, eyebrow } from '@/components/site'
+import { PhaseBanner, SiteFooter, SiteHeader, Stamp, VanSlots, eyebrow } from '@/components/site'
 import {
   brainLessons,
   brains,
@@ -47,22 +47,6 @@ function FlowArrow({ label }: { label: string }) {
         <span className="hidden md:inline">→</span>
       </span>
     </div>
-  )
-}
-
-function VanSlots({ n }: { n: number }) {
-  return (
-    <span className="inline-flex items-center gap-2" aria-label={`${n} of 5 vans in the box`}>
-      <span className="inline-flex gap-1" aria-hidden>
-        {Array.from({ length: 5 }, (_, i) => (
-          <span
-            key={i}
-            className={`h-3 w-3 rounded-[3px] ${i < n ? 'bg-accent' : 'border border-muted-foreground/45 bg-transparent'}`}
-          />
-        ))}
-      </span>
-      <span className="font-mono text-sm tabular-nums">{n}/5</span>
-    </span>
   )
 }
 
@@ -367,6 +351,21 @@ export default function LogPage() {
                   </table>
                 </div>
 
+                <Link
+                  href="/brains"
+                  className="group flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-xl border border-accent bg-card p-5 hover:bg-accent/10"
+                >
+                  <span>
+                    <span className={eyebrow}>My notes</span>
+                    <span className="mt-1 block font-serif text-xl font-semibold text-pretty">
+                      How every brain works, with the code
+                    </span>
+                  </span>
+                  <span className="font-mono text-sm text-accent-ink group-hover:underline group-hover:underline-offset-4">
+                    Read the notes →
+                  </span>
+                </Link>
+
                 <figure>
                   <div className="overflow-hidden rounded-xl border border-border bg-black">
                     <LoopVideo
@@ -398,7 +397,7 @@ export default function LogPage() {
                   <Stamp status="in-progress" />
                   <p className={eyebrow}>Still to do before Update 3 is done</p>
                 </div>
-                <ol className="mt-5 grid gap-6 md:grid-cols-3">
+                <ol className="mt-5 grid gap-6 md:grid-cols-2">
                   {vanTodo.map((t, i) => (
                     <li key={t.title}>
                       <p className="font-mono text-xs text-accent-ink">{String(i + 1).padStart(2, '0')}</p>

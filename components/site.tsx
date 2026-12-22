@@ -35,6 +35,22 @@ export function Stamp({ status }: { status: Status }) {
   )
 }
 
+export function VanSlots({ n }: { n: number }) {
+  return (
+    <span className="inline-flex items-center gap-2" aria-label={`${n} of 5 vans in the box`}>
+      <span className="inline-flex gap-1" aria-hidden>
+        {Array.from({ length: 5 }, (_, i) => (
+          <span
+            key={i}
+            className={`h-3 w-3 rounded-[3px] ${i < n ? 'bg-accent' : 'border border-muted-foreground/45 bg-transparent'}`}
+          />
+        ))}
+      </span>
+      <span className="font-mono text-sm tabular-nums">{n}/5</span>
+    </span>
+  )
+}
+
 export function PhaseBanner() {
   return (
     <div className="bg-foreground text-background">

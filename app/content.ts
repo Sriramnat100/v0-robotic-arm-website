@@ -139,6 +139,10 @@ export const vanLog = [
   { date: 'Nov 29', text: '30,000 training steps done overnight. Desk check.' },
   { date: 'Nov 28 – Dec 2', text: 'Wrote four robot brains by hand and graded them in simulation.' },
   { date: 'Dec 3', text: 'Built and trained my own neural-net brain. Best quiz score yet, still no vans.' },
+  {
+    date: 'Dec 20 – 21',
+    text: 'Back from finals. Gave my neural net more inputs: the van’s position, then the arm’s grab and drop poses. Bonus 3 got a van in the box.',
+  },
 ]
 
 export const learningSteps = [
@@ -203,7 +207,139 @@ export const brains = [
     idea: 'A small network I wrote and trained myself: joint angles + time in, next move out.',
     vans: 0,
     quiz: 2.4,
-    solo: 24.6,
+    solo: 21.6,
+  },
+  {
+    level: 'B2',
+    name: 'Net + van position',
+    idea: 'Level 4, plus the van’s x, y position as 2 extra inputs.',
+    vans: 0,
+    quiz: 2.4,
+    solo: 18.9,
+  },
+  {
+    level: 'B3',
+    name: 'Net + grab and drop poses',
+    idea: 'Plus the arm’s joint angles at the moments the gripper closed on the van and opened over the box.',
+    vans: 1,
+    quiz: 2.5,
+    solo: 19.1,
+  },
+  {
+    level: 'B3.5',
+    name: 'Bonus 3 + weighted gripper rows',
+    idea: 'Same net, but the moments the gripper opens or closes count 20× when it scores its guesses.',
+    vans: 0,
+    quiz: 3.1,
+    solo: 45.3,
+  },
+]
+
+// ---------- Brain notes page (/brains): my notes on every brain, in my words ----------
+// `level` matches brains[].level (for the score). `code` is the class name in brain-code.ts.
+
+export const brainNotesIntro = 'Here, I’m building up different ways to get the robot to move.'
+
+export const brainNotes: {
+  id: string
+  short: string
+  label: string
+  title: string
+  level: string
+  code: string
+  body: string[]
+  formula?: string
+  question?: { q: string; a: string }
+}[] = [
+  {
+    id: 'level-0',
+    short: 'Statue',
+    label: 'Level 0',
+    title: 'The Statue',
+    level: '0',
+    code: 'Level0',
+    body: ['In this level the robot just stays where it already is. Whatever state you give it, it stays there and doesn’t move.'],
+  },
+  {
+    id: 'level-1',
+    short: 'Parrot',
+    label: 'Level 1',
+    title: 'The Parrot',
+    level: '1',
+    code: 'Level1',
+    body: [
+      'All the parrot does is go through everything in the first recording and return whatever is in that recording at time t.',
+    ],
+  },
+  {
+    id: 'level-2',
+    short: 'Average Parrot',
+    label: 'Level 2',
+    title: 'Average Parrot',
+    level: '2',
+    code: 'Level2',
+    body: [
+      'Instead of just taking from the very first recording, this parrot averages out all the recordings. At every time t, it takes the average value from all of them.',
+    ],
+  },
+  {
+    id: 'level-3',
+    short: 'Closest State',
+    label: 'Level 3',
+    title: 'Closest State',
+    level: '3',
+    code: 'Level3',
+    body: [
+      'This code calculates a weighted score using the joints and the time, finds the closest state in the whole data, and returns that state’s action. The formula is:',
+    ],
+    formula: 'score = (how far off the 6 joints are, added up) + 0.5 × (how many frames apart in time)',
+  },
+  {
+    id: 'level-4',
+    short: 'First neural network',
+    label: 'Level 4',
+    title: 'The first neural network',
+    level: '4',
+    code: 'Level4',
+    body: [
+      'We train the neural network using every single state and its matching time as inputs. The act function takes in time as an input as well.',
+    ],
+  },
+  {
+    id: 'bonus-2',
+    short: 'Van position',
+    label: 'Bonus 2',
+    title: 'The neural network + the van’s (x, y) position',
+    level: 'B2',
+    code: 'Bonus2',
+    body: [
+      'This time we were given the van’s x, y position as an input, calculated by Claude. We passed in 9 inputs and got 6 outputs.',
+    ],
+  },
+  {
+    id: 'bonus-3',
+    short: 'Gripper positions',
+    label: 'Bonus 3',
+    title: 'The neural network + the gripper’s open and closed positions',
+    level: 'B3',
+    code: 'Bonus3',
+    body: [
+      'This one was pretty similar to the last one, except we threw in the gripper’s open and closed positions, because the gripper wasn’t opening properly before. That’s really because the gripper mostly doesn’t change much. It only opens and closes to hold and release the van.',
+      'The gripper starts closed, the habit says “stay closed,” and it never opens, so it can’t grab or let go properly.',
+    ],
+    question: {
+      q: 'How does adding more inputs actually train the neural net?',
+      a: 'Knob settings that give gripper angles closer to yours are what it ends up with. Whatever “math” that takes, the net stumbles into it through the nudging.',
+    },
+  },
+  {
+    id: 'bonus-3-5',
+    short: 'Gripper weights',
+    label: 'Bonus 3.5',
+    title: 'The weights on the gripper',
+    level: 'B3.5',
+    code: 'Bonus3_5',
+    body: ['The only change is how much each row counts for the gripper when the net measures how wrong it is.'],
   },
 ]
 
@@ -231,10 +367,6 @@ export const vanTodo = [
   {
     title: 'Real arm, real score',
     body: 'Run the trained policy and my own brains on the follower arm and count real vans in the box.',
-  },
-  {
-    title: 'Bonus: brains that know where the van is',
-    body: 'My brains know when to grab, but not where. Next they get told where the van is.',
   },
 ]
 
