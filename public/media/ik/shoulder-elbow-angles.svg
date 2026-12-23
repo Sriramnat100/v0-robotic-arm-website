@@ -20,6 +20,6 @@
 <text class="th" x="252" y="252">B: 58.6°</text>
 <text class="th" x="300" y="319">A: 23.2°</text>
 <text class="th" x="524" y="335">Always 90°</text>
-<text class="t" x="354" y="360" text-anchor="middle">x = 14 cm</text>
+<text class="th" x="196" y="205" text-anchor="end">F</text><text class="th" x="380" y="122">G</text><text class="th" x="392" y="268">H</text><text class="t" x="354" y="360" text-anchor="middle">x = 14 cm</text>
 <text class="t" x="524" y="270">y = 6 cm</text>
 </svg>

@@ -395,7 +395,7 @@ export const vanTodo = [
 export const ikSummary = {
   lede: 'The van brains learned to move by copying my recordings. This time I give the arm a spot on the desk and calculate the angle for every joint. No recordings and no training, just triangles.',
   status:
-    'The shoulder and elbow are coded. The math for the other joints is worked out but not coded yet, and none of this has run on the real arm.',
+    'The base, shoulder and elbow are coded. The math for the other joints is worked out but not coded yet, and none of this has run on the real arm.',
 }
 
 export const ikSections: {
@@ -464,17 +464,25 @@ export const ikSections: {
     short: 'Shoulder and elbow',
     title: 'The triangle that does the reaching',
     body: [
-      'I know both arm lengths, and a² + b² = c² gives the straight distance from the shoulder to the wrist. That’s all three sides of a triangle, so the law of cosines gives the angles.',
-      'The elbow is C. The shoulder is A + B: A is how far up the wrist is from flat, and B is the extra tilt up to the upper arm.',
+      'From the side, the arm makes a triangle. I already know two sides: the upper arm (F) and the forearm (G). a² + b² = c² gives the third one, the straight distance from the shoulder to the wrist (H).',
+      'Once I know all three sides, the law of cosines gives any angle in the triangle. I use it twice: once for the elbow (C), and once for part of the shoulder (B). The rest of the shoulder is A, how far up the wrist is from flat, which is just inverse tan again.',
     ],
-    formula: 'elbow = C        shoulder = A + B',
+    formula:
+      'Law of cosines\ncos C = (F² + G² − H²) / (2 × F × G)\ncos B = (F² + H² − G²) / (2 × F × H)\n\nelbow = C\nshoulder = A + B',
     images: [
+      {
+        src: '/media/ik/joints-2-3-shoulder-elbow.png',
+        w: 1049,
+        h: 616,
+        alt: 'Side view of the real arm with the triangle F, G, H drawn on it, and the law of cosines steps giving elbow 74.3 and shoulder 81.8 degrees',
+        caption: 'The triangle on the actual arm, reaching 14 cm forward and 6 cm up.',
+      },
       {
         src: '/media/ik/shoulder-elbow-angles.svg',
         w: 680,
         h: 400,
         alt: 'The arm triangle for a wrist 14 cm forward and 6 cm up, with A 23.2, B 58.6 and C 74.3 degrees',
-        caption: 'Reaching 14 cm forward and 6 cm up: elbow 74.3°, shoulder 23.2 + 58.6 = 81.8°.',
+        caption: 'The same triangle without the arm: elbow 74.3°, shoulder 23.2 + 58.6 = 81.8°.',
       },
     ],
   },
