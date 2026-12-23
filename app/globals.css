@@ -30,29 +30,28 @@
   --radius: 0.5rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #12110e;
-    --foreground: #ede9df;
-    --card: #1b1915;
-    --card-foreground: #ede9df;
-    --popover: #12110e;
-    --popover-foreground: #ede9df;
-    --primary: #ede9df;
-    --primary-foreground: #12110e;
-    --secondary: #24211c;
-    --secondary-foreground: #ede9df;
-    --muted: #24211c;
-    --muted-foreground: #a39e91;
-    --accent: #ff6a2b;
-    --accent-foreground: #12110e;
-    --accent-ink: #ff8a55;
-    --border: #2f2b24;
-    --input: #2f2b24;
-    --ring: #ff6a2b;
-    --grid-line: rgb(237 233 223 / 0.05);
-    --bar-muted: #3d3830;
-  }
+/* next-themes puts this class on <html> (system setting, or the header button) */
+.dark {
+  --background: #12110e;
+  --foreground: #ede9df;
+  --card: #1b1915;
+  --card-foreground: #ede9df;
+  --popover: #12110e;
+  --popover-foreground: #ede9df;
+  --primary: #ede9df;
+  --primary-foreground: #12110e;
+  --secondary: #24211c;
+  --secondary-foreground: #ede9df;
+  --muted: #24211c;
+  --muted-foreground: #a39e91;
+  --accent: #ff6a2b;
+  --accent-foreground: #12110e;
+  --accent-ink: #ff8a55;
+  --border: #2f2b24;
+  --input: #2f2b24;
+  --ring: #ff6a2b;
+  --grid-line: rgb(237 233 223 / 0.05);
+  --bar-muted: #3d3830;
 }
 
 @theme inline {

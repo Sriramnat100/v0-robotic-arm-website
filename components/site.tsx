@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { ThemeToggle } from '@/components/theme-toggle'
 import { linkedin, phase, updated, type Status } from '@/app/content'
 
 export const eyebrow = 'font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground'
@@ -77,20 +78,23 @@ export function SiteHeader({ links }: { links: { href: string; label: string }[]
           <span className="h-2 w-2 rounded-full bg-accent" aria-hidden />
           SO-101 <span className="text-muted-foreground">build log</span>
         </Link>
-        <nav aria-label="Site">
-          <ul className="flex gap-4 sm:gap-6">
-            {links.map((item, i) => (
-              <li key={item.href} className={i > 0 ? 'hidden md:block' : ''}>
-                <Link
-                  href={item.href}
-                  className="font-mono text-[11px] tracking-[0.16em] whitespace-nowrap text-muted-foreground uppercase transition-colors hover:text-foreground"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="flex items-center gap-4 sm:gap-6">
+          <nav aria-label="Site">
+            <ul className="flex gap-4 sm:gap-6">
+              {links.map((item, i) => (
+                <li key={item.href} className={i > 0 ? 'hidden md:block' : ''}>
+                  <Link
+                    href={item.href}
+                    className="font-mono text-[11px] tracking-[0.16em] whitespace-nowrap text-muted-foreground uppercase transition-colors hover:text-foreground"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   )
