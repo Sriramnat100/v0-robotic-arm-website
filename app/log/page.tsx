@@ -10,6 +10,7 @@ import {
   deskOrganizer,
   faceTracker,
   fieldNotes,
+  ikSummary,
   learningSteps,
   phase,
   projects,
@@ -175,7 +176,7 @@ function Article({
 /* ---------- page ---------- */
 
 export default function LogPage() {
-  const u4 = updates.find((u) => u.n === 4)!
+  const u5 = updates.find((u) => u.n === 5)!
 
   return (
     <div className="min-h-screen">
@@ -183,6 +184,7 @@ export default function LogPage() {
       <SiteHeader
         links={[
           { href: '/', label: '← Front page' },
+          { href: '#update-4', label: 'Update 4' },
           { href: '#update-3', label: 'Update 3' },
           { href: '#update-2', label: 'Update 2' },
           { href: '#update-1', label: 'Update 1' },
@@ -201,21 +203,55 @@ export default function LogPage() {
           </p>
         </div>
 
-        {/* Update 4: up next */}
+        {/* Update 5: up next */}
         <section
-          id={u4.id}
-          aria-label={`Update 4, up next: ${u4.headline}`}
+          id={u5.id}
+          aria-label={`Update 5, up next: ${u5.headline}`}
           className="mb-10 scroll-mt-20 rounded-xl border-2 border-dashed border-muted-foreground/50 p-5 sm:p-6"
         >
           <div className="flex flex-wrap items-center gap-3">
-            <span className="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">Update 4</span>
+            <span className="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">Update 5</span>
             <Stamp status="next" />
           </div>
-          <p className="mt-2 font-serif text-2xl font-semibold text-balance">{u4.headline}</p>
+          <p className="mt-2 font-serif text-2xl font-semibold text-balance">{u5.headline}</p>
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-pretty text-muted-foreground">
             {deskOrganizer.body}
           </p>
         </section>
+
+        {/* ---------- Update 4 ---------- */}
+        <Article n={4}>
+          <p className={`max-w-3xl ${lede}`}>{ikSummary.lede}</p>
+
+          <figure>
+            <div className="rounded-xl border border-border bg-white p-3 sm:p-6">
+              <img
+                src="/media/ik/six-joints.png"
+                alt="Side view of the SO-101 with its six joints numbered and labeled"
+                width={1031}
+                height={426}
+                className="mx-auto h-auto w-full max-w-4xl"
+                loading="lazy"
+              />
+            </div>
+            <figcaption className={caption}>{ikSummary.status}</figcaption>
+          </figure>
+
+          <Link
+            href="/ik"
+            className="group flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-xl border border-accent bg-card p-5 hover:bg-accent/10"
+          >
+            <span>
+              <span className={eyebrow}>Inverse kinematics</span>
+              <span className="mt-1 block font-serif text-xl font-semibold text-pretty">
+                How every joint gets its angle, in pictures
+              </span>
+            </span>
+            <span className="font-mono text-sm text-accent-ink group-hover:underline group-hover:underline-offset-4">
+              See the math →
+            </span>
+          </Link>
+        </Article>
 
         {/* ---------- Update 3 ---------- */}
         <Article

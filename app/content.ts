@@ -1,7 +1,7 @@
 // All the words and numbers on the site live here.
 // Edit this file to update the page; app/page.tsx only handles layout.
 
-export const updated = 'Dec 21, 2026'
+export const updated = 'Dec 23, 2026'
 
 export const linkedin = 'https://www.linkedin.com/in/sriramnat/'
 
@@ -11,8 +11,9 @@ export type Status = 'done' | 'in-progress' | 'next'
 
 export const phase = {
   name: 'Phase 1',
-  latest: 'Update 3: teaching it how to move objects',
-  latestHref: '/log#update-3',
+  latest: 'Update 4: inverse kinematics',
+  latestHref: '/log#update-4',
+  latestLabel: 'Read update 4',
 }
 
 // ---------- The updates (the log / newspaper) ----------
@@ -60,12 +61,22 @@ export const updates: {
   {
     n: 4,
     id: 'update-4',
+    status: 'in-progress',
+    dates: 'Dec 22 – now',
+    short: 'Inverse kinematics',
+    thumb: '/media/ik/six-joints.png',
+    headline: 'Telling the arm exactly where to go',
+    dek: 'Inverse kinematics: turning a spot on the desk into joint angles, using math instead of a neural net.',
+  },
+  {
+    n: 5,
+    id: 'update-5',
     status: 'next',
     dates: 'Coming soon',
     short: 'Desk organizer',
     thumb: null,
     headline: 'A robot that organizes my desk',
-    dek: 'The next task once the van works.',
+    dek: 'The next task once the arm can grab one object.',
   },
 ]
 
@@ -379,10 +390,179 @@ export const vanTodo = [
   },
 ]
 
-// ---------- Update 4: desk organizer ----------
+// ---------- Update 4: inverse kinematics (short version in /log, full version in /ik) ----------
+
+export const ikSummary = {
+  lede: 'The van brains learned to move by copying my recordings. This time I give the arm a spot on the desk and calculate the angle for every joint. No recordings and no training, just triangles.',
+  status:
+    'The shoulder and elbow are coded. The math for the other joints is worked out but not coded yet, and none of this has run on the real arm.',
+}
+
+export const ikSections: {
+  id: string
+  label: string
+  short: string
+  title: string
+  body: string[]
+  formula?: string
+  images: { src: string; w: number; h: number; alt: string; caption: string }[]
+}[] = [
+  {
+    id: 'six-joints',
+    label: 'Start here',
+    short: 'The arm',
+    title: 'Six joints, one spot to reach',
+    body: [
+      'From the side, the upper arm and the forearm make a triangle. From above, the whole arm is just a straight line. So the base turns to face the object, and everything after that is a flat, 2D problem.',
+    ],
+    images: [
+      {
+        src: '/media/ik/six-joints.png',
+        w: 1031,
+        h: 426,
+        alt: 'Side view of the SO-101 with its six joints numbered: base rotation, shoulder, elbow, wrist bend, wrist twist and gripper',
+        caption: 'The six joints. The shoulder and elbow came first.',
+      },
+      {
+        src: '/media/ik/arm-views.png',
+        w: 785,
+        h: 1030,
+        alt: 'The arm from the side, where the elbow bend is visible, and from above, where the arm is a straight line',
+        caption: 'The same pose from the side and from above.',
+      },
+    ],
+  },
+  {
+    id: 'joint-1',
+    label: 'Joint 1',
+    short: 'Base',
+    title: 'Turn to face the object',
+    body: [
+      'Looking down from above, how far forward and how far left the object is make a right triangle. Inverse tan gives the turn. Move the object either way and the angle changes.',
+    ],
+    formula: 'base = inverse tan (left / forward)',
+    images: [
+      {
+        src: '/media/ik/joint-1-base.png',
+        w: 1046,
+        h: 537,
+        alt: 'Top view of the arm turned 26.6 degrees to face an object 20 cm forward and 10 cm left',
+        caption: '20 cm forward and 10 cm left means turning 26.6°.',
+      },
+      {
+        src: '/media/ik/joint-1-three-spots.svg',
+        w: 680,
+        h: 430,
+        alt: 'Three top views with the ball in different spots, needing base turns of 0, 27 and 45 degrees',
+        caption: 'Three spots, three different turns.',
+      },
+    ],
+  },
+  {
+    id: 'joints-2-3',
+    label: 'Joints 2 + 3',
+    short: 'Shoulder and elbow',
+    title: 'The triangle that does the reaching',
+    body: [
+      'I know both arm lengths, and a² + b² = c² gives the straight distance from the shoulder to the wrist. That’s all three sides of a triangle, so the law of cosines gives the angles.',
+      'The elbow is C. The shoulder is A + B: A is how far up the wrist is from flat, and B is the extra tilt up to the upper arm.',
+    ],
+    formula: 'elbow = C        shoulder = A + B',
+    images: [
+      {
+        src: '/media/ik/shoulder-elbow-angles.svg',
+        w: 680,
+        h: 400,
+        alt: 'The arm triangle for a wrist 14 cm forward and 6 cm up, with A 23.2, B 58.6 and C 74.3 degrees',
+        caption: 'Reaching 14 cm forward and 6 cm up: elbow 74.3°, shoulder 23.2 + 58.6 = 81.8°.',
+      },
+    ],
+  },
+  {
+    id: 'joint-4',
+    label: 'Joint 4',
+    short: 'Wrist bend',
+    title: 'Point the gripper down',
+    body: [
+      'The forearm already slopes down a little. The wrist bends the rest of the way until the gripper points straight down, which is 90° below flat.',
+      'The 90 is a choice. For a different gripper angle, swap it for the angle I want.',
+    ],
+    formula: 'slope = 180 − shoulder − elbow        wrist bend = 90 − slope',
+    images: [
+      {
+        src: '/media/ik/joint-4-wrist-bend.png',
+        w: 1022,
+        h: 616,
+        alt: 'Side view of the arm with the wrist bending 66.1 degrees so the gripper points straight down',
+        caption: 'The forearm slopes down 23.9°, so the wrist bends the other 66.1°.',
+      },
+      {
+        src: '/media/ik/joint-4-why.svg',
+        w: 680,
+        h: 430,
+        alt: 'Diagram showing the shoulder angle, elbow angle and forearm slope adding up to 180 degrees under a flat line',
+        caption: 'Where the 180 comes from: three angles sitting under one flat line.',
+      },
+    ],
+  },
+  {
+    id: 'joint-5',
+    label: 'Joint 5',
+    short: 'Wrist twist',
+    title: 'Line the jaws up',
+    body: [
+      'The jaws should close across the short side of an object. Turning the base already turned the jaws, so the wrist only twists by what’s left over. A ball is the same from every side, so it needs no twist.',
+      'For something like an eraser, a neural net traces the outline, then plain math finds its center and tilt.',
+    ],
+    formula: 'twist = angle the jaws need − base angle',
+    images: [
+      {
+        src: '/media/ik/joint-5-pencil.svg',
+        w: 680,
+        h: 330,
+        alt: 'Top view of a tilted pencil with untwisted jaws hitting it at a slant, then twisted jaws closing across its thin side',
+        caption: 'Why the twist matters.',
+      },
+      {
+        src: '/media/ik/joint-5-wrist-twist.png',
+        w: 1039,
+        h: 494,
+        alt: 'The jaws close along 26.6 degrees but need 60 degrees, so the wrist twists 33.4 degrees',
+        caption: 'The base already turned the jaws 26.6°, so the wrist twists 33.4° to reach 60°.',
+      },
+      {
+        src: '/media/ik/eraser-tilt.svg',
+        w: 680,
+        h: 390,
+        alt: 'An eraser going from outline, to center and 30 degree tilt, to jaws closing across its short side',
+        caption: 'From outline to grip: the plan for objects that aren’t round.',
+      },
+    ],
+  },
+  {
+    id: 'joint-6',
+    label: 'Joint 6',
+    short: 'Gripper',
+    title: 'Open wide, then close until it pushes back',
+    body: [
+      'You can calculate exactly how far to open, and the picture shows how. But I don’t really need to: open wide, then close until the motor feels the object.',
+    ],
+    images: [
+      {
+        src: '/media/ik/joint-6-gripper.png',
+        w: 1042,
+        h: 566,
+        alt: 'The two gripper jaws opened about 35 degrees around a 3 cm ball',
+        caption: 'The math, if I ever want it: a 5 cm opening is about 35°.',
+      },
+    ],
+  },
+]
+
+// ---------- Update 5: desk organizer ----------
 
 export const deskOrganizer = {
-  body: 'Once the arm can reliably put one van in one box, the next task is a desk organizer: picking up the stuff on my desk and putting it where it belongs.',
+  body: 'Once the arm can reach for one object and grab it, the next task is a desk organizer: picking up the pencils, pens and erasers on my desk and putting them back in the pencil box. Neural nets will be the eyes, and inverse kinematics will do the moving.',
 }
 
 // ---------- Field notes (sidebars). `update` = which update they appear in. ----------

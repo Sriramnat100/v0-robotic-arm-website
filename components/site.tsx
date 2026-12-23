@@ -62,7 +62,7 @@ export function PhaseBanner() {
           href={phase.latestHref}
           className="ml-auto whitespace-nowrap underline decoration-accent underline-offset-4 hover:opacity-80"
         >
-          Read update 3 →
+          {phase.latestLabel} →
         </Link>
       </div>
     </div>

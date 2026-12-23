@@ -1,0 +1,25 @@
+<svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><style>.th{font-size:15px;font-weight:600;fill:#222}.t{font-size:14px;fill:#333}</style><rect width="680" height="400" fill="#ffffff"/><title>Every angle in the two triangles</title><desc>The blue arm and the dashed line form the top triangle, with orange angles at the shoulder, elbow and wrist. The green x line, the gray y line and the dashed line form the bottom triangle, with pink angle A at the shoulder and a square corner where x and y meet.</desc>
+<path d="M200 330 L290 330 A90 90 0 0 0 282.7 294.6 Z" fill="#D4537E"/>
+<path d="M200 330 L264.3 302.4 A70 70 0 0 0 210 260.7 Z" fill="#EF9F27"/>
+<path d="M236.4 77.4 L228.6 131.8 A55 55 0 0 0 286.7 99.7 Z" fill="#EF9F27"/>
+<path d="M508 198 L453.2 173.7 A60 60 0 0 0 452.9 221.6 Z" fill="#EF9F27"/>
+<rect x="484" y="306" width="24" height="24" fill="#D4537E"/>
+<line x1="200" y1="330" x2="508" y2="330" stroke="#1D9E75" stroke-width="5"/>
+<line x1="508" y1="332" x2="508" y2="198" stroke="#878787" stroke-width="4"/>
+<line x1="200" y1="330" x2="508" y2="198" stroke="#878787" stroke-width="2.5" stroke-dasharray="7 7"/>
+<line x1="200" y1="330" x2="236.4" y2="77.4" stroke="#378ADD" stroke-width="16" stroke-linecap="round"/>
+<line x1="236.4" y1="77.4" x2="508" y2="198" stroke="#378ADD" stroke-width="16" stroke-linecap="round"/>
+<circle cx="200" cy="330" r="14" fill="#0C447C"/>
+<circle cx="236.4" cy="77.4" r="14" fill="#0C447C"/>
+<circle cx="508" cy="198" r="14" fill="#0C447C"/>
+<text class="th" x="236" y="50" text-anchor="middle">Elbow</text>
+<text class="th" x="262" y="154">C: 74.3°</text>
+<text class="th" x="532" y="194">Wrist</text>
+<text class="th" x="400" y="203" text-anchor="middle">47.1°</text>
+<text class="th" x="174" y="335" text-anchor="end">Shoulder</text>
+<text class="th" x="252" y="252">B: 58.6°</text>
+<text class="th" x="300" y="319">A: 23.2°</text>
+<text class="th" x="524" y="335">Always 90°</text>
+<text class="t" x="354" y="360" text-anchor="middle">x = 14 cm</text>
+<text class="t" x="524" y="270">y = 6 cm</text>
+</svg>
