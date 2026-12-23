@@ -405,6 +405,7 @@ export const ikSections: {
   title: string
   body: string[]
   formula?: string
+  demo?: { kind: 'base' | 'reach' | 'wrist' | 'twist'; caption: string } // drawn by components/ik-demos.tsx
   images: { src: string; w: number; h: number; alt: string; caption: string }[]
 }[] = [
   {
@@ -441,6 +442,7 @@ export const ikSections: {
       'Looking down from above, how far forward and how far left the object is make a right triangle. Inverse tan gives the turn. Move the object either way and the angle changes.',
     ],
     formula: 'base = inverse tan (left / forward)',
+    demo: { kind: 'base', caption: 'Looking down from above. Drag the ball around.' },
     images: [
       {
         src: '/media/ik/joint-1-base.png',
@@ -469,6 +471,7 @@ export const ikSections: {
     ],
     formula:
       'Law of cosines\ncos C = (F² + G² − H²) / (2 × F × G)\ncos B = (F² + H² − G²) / (2 × F × H)\n\nelbow = C\nshoulder = A + B',
+    demo: { kind: 'reach', caption: 'Drag the wrist. Light blue is everywhere it can go.' },
     images: [
       {
         src: '/media/ik/joints-2-3-shoulder-elbow.png',
@@ -496,6 +499,7 @@ export const ikSections: {
       'The 90 is a choice. For a different gripper angle, swap it for the angle I want.',
     ],
     formula: 'slope = 180 − shoulder − elbow        wrist bend = 90 − slope',
+    demo: { kind: 'wrist', caption: 'Drag the wrist, and slide to point the gripper somewhere other than straight down.' },
     images: [
       {
         src: '/media/ik/joint-4-wrist-bend.png',
@@ -523,6 +527,7 @@ export const ikSections: {
       'For something like an eraser, a neural net traces the outline, then plain math finds its center and tilt.',
     ],
     formula: 'twist = angle the jaws need − base angle',
+    demo: { kind: 'twist', caption: 'Looking down from above. Turn the pencil or the base, then twist the wrist to match.' },
     images: [
       {
         src: '/media/ik/joint-5-pencil.svg',

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PhaseBanner, SiteFooter, SiteHeader, Stamp } from '@/components/site'
+import { IkDemo } from '@/components/ik-demos'
 import { ikSections, ikSummary, updated } from '../content'
 
 export const metadata: Metadata = {
@@ -81,6 +82,8 @@ export default function InverseKinematicsPage() {
                 {s.formula}
               </p>
             )}
+
+            {s.demo && <IkDemo {...s.demo} />}
 
             {s.images.map((img) => (
               <figure key={img.src}>
